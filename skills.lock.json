@@ -27,6 +27,12 @@
     "codebase-design": {
       "source": "matt"
     },
+    "comment-cleanup": {
+      "source": "own"
+    },
+    "committing-in-logical-chunks": {
+      "source": "own"
+    },
     "correct": {
       "source": "pstack"
     },
