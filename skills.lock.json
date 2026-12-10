@@ -1,0 +1,270 @@
+{
+  "skills": {
+    "architect": {
+      "source": "pstack"
+    },
+    "arena": {
+      "source": "pstack"
+    },
+    "ask-matt": {
+      "source": "matt"
+    },
+    "automate-me": {
+      "source": "pstack"
+    },
+    "benchmark-checklist": {
+      "source": "pstack"
+    },
+    "blast-radius": {
+      "source": "pstack"
+    },
+    "bro": {
+      "source": "pstack"
+    },
+    "code-review": {
+      "source": "matt"
+    },
+    "codebase-design": {
+      "source": "matt"
+    },
+    "correct": {
+      "source": "pstack"
+    },
+    "create-formal-verification-skill": {
+      "source": "pstack"
+    },
+    "create-verification-skill": {
+      "source": "pstack"
+    },
+    "diagnosing-bugs": {
+      "source": "matt"
+    },
+    "domain-modeling": {
+      "source": "matt"
+    },
+    "figure-it-out": {
+      "source": "pstack"
+    },
+    "flow": {
+      "source": "own"
+    },
+    "grill-me": {
+      "source": "matt"
+    },
+    "grill-with-docs": {
+      "source": "matt"
+    },
+    "grilling": {
+      "source": "matt"
+    },
+    "handoff": {
+      "source": "matt"
+    },
+    "how": {
+      "source": "pstack"
+    },
+    "implement": {
+      "source": "matt"
+    },
+    "implement-spec": {
+      "source": "matt"
+    },
+    "improve-codebase-architecture": {
+      "source": "matt"
+    },
+    "in-your-own-words": {
+      "source": "pstack"
+    },
+    "interrogate": {
+      "source": "pstack"
+    },
+    "ketchup": {
+      "source": "pstack"
+    },
+    "ketchup-video": {
+      "source": "pstack"
+    },
+    "maintain-formal-verification-skill": {
+      "source": "pstack"
+    },
+    "maintain-verification-skill": {
+      "source": "pstack"
+    },
+    "make-bot-ui": {
+      "source": "pstack"
+    },
+    "no-comments": {
+      "source": "pstack"
+    },
+    "no-prose": {
+      "source": "pstack"
+    },
+    "poteto-help": {
+      "source": "pstack"
+    },
+    "poteto-mode": {
+      "source": "pstack"
+    },
+    "pr": {
+      "source": "matt"
+    },
+    "principle-attack-the-premise": {
+      "source": "pstack"
+    },
+    "principle-boundary-discipline": {
+      "source": "pstack"
+    },
+    "principle-build-the-lever": {
+      "source": "pstack"
+    },
+    "principle-encode-lessons-in-structure": {
+      "source": "pstack"
+    },
+    "principle-exhaust-the-design-space": {
+      "source": "pstack"
+    },
+    "principle-experience-first": {
+      "source": "pstack"
+    },
+    "principle-explain-the-number": {
+      "source": "pstack"
+    },
+    "principle-fix-root-causes": {
+      "source": "pstack"
+    },
+    "principle-foundational-thinking": {
+      "source": "pstack"
+    },
+    "principle-guard-the-context-window": {
+      "source": "pstack"
+    },
+    "principle-laziness-protocol": {
+      "source": "pstack"
+    },
+    "principle-make-operations-idempotent": {
+      "source": "pstack"
+    },
+    "principle-migrate-callers-then-delete-legacy-apis": {
+      "source": "pstack"
+    },
+    "principle-minimize-reader-load": {
+      "source": "pstack"
+    },
+    "principle-model-the-domain": {
+      "source": "pstack"
+    },
+    "principle-never-block-on-the-human": {
+      "source": "pstack"
+    },
+    "principle-outcome-oriented-execution": {
+      "source": "pstack"
+    },
+    "principle-prove-it-works": {
+      "source": "pstack"
+    },
+    "principle-redesign-from-first-principles": {
+      "source": "pstack"
+    },
+    "principle-separate-before-serializing-shared-state": {
+      "source": "pstack"
+    },
+    "principle-sequence-verifiable-units": {
+      "source": "pstack"
+    },
+    "principle-subtract-before-you-add": {
+      "source": "pstack"
+    },
+    "principle-test-behavior-not-implementation": {
+      "source": "pstack"
+    },
+    "principle-type-system-discipline": {
+      "source": "pstack"
+    },
+    "prototype": {
+      "source": "matt"
+    },
+    "recall": {
+      "source": "pstack"
+    },
+    "reflect": {
+      "source": "pstack"
+    },
+    "reframe": {
+      "source": "pstack"
+    },
+    "research": {
+      "source": "matt"
+    },
+    "retro": {
+      "source": "matt"
+    },
+    "setup-matt-pocock-skills": {
+      "source": "matt"
+    },
+    "setup-pstack": {
+      "source": "pstack"
+    },
+    "sharpen": {
+      "source": "pstack"
+    },
+    "show-me-your-work": {
+      "source": "pstack"
+    },
+    "statechart": {
+      "source": "pstack"
+    },
+    "swarm": {
+      "source": "pstack"
+    },
+    "tdd": {
+      "source": "matt"
+    },
+    "teach": {
+      "source": "matt"
+    },
+    "technical-writing": {
+      "source": "pstack"
+    },
+    "to-questionnaire": {
+      "source": "matt"
+    },
+    "to-spec": {
+      "source": "matt"
+    },
+    "to-tickets": {
+      "source": "matt"
+    },
+    "triage": {
+      "source": "matt"
+    },
+    "typescript-best-practices": {
+      "source": "pstack"
+    },
+    "unslop": {
+      "source": "pstack"
+    },
+    "wait-what": {
+      "source": "matt"
+    },
+    "wayfinder": {
+      "source": "matt"
+    },
+    "why": {
+      "source": "pstack"
+    },
+    "wizard": {
+      "source": "matt"
+    },
+    "writing-for-agents": {
+      "source": "matt"
+    }
+  },
+  "agents": {
+    "comment-sicko.md": {
+      "source": "pstack"
+    },
+    "poteto-agent.md": {
+      "source": "pstack"
+    }
+  }
+}

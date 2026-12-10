@@ -1,0 +1,59 @@
+# Once a week, move each upstream pin to its latest commit, merge the upstream
+# changes into skills/, and open (or refresh) one PR for a human to review.
+# A merge conflict still opens the PR, as a draft with the conflict markers in it.
+name: update upstreams
+on:
+  schedule:
+    - cron: "0 21 * * 0" # Sunday 21:00 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: update-upstreams
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: upstream-update
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Merge upstream changes
+        id: sync
+        run: |
+          set +e
+          python3 scripts/sync.py update --summary "$RUNNER_TEMP/summary.md"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Check
+        id: check
+        run: |
+          set +e
+          python3 scripts/sync.py check > "$RUNNER_TEMP/check.txt"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Open or refresh the PR
+        run: |
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
+            echo "Upstreams unchanged."; exit 0
+          fi
+          body="$RUNNER_TEMP/body.md"
+          { cat "$RUNNER_TEMP/summary.md"; echo; echo '## Check'; echo; echo '```'; cat "$RUNNER_TEMP/check.txt"; echo '```'
+            echo; echo 'Read the upstream commits before merging: they become instructions your agents follow.'; } > "$body"
+          title="Update upstream skills"
+          draft=""
+          if [ "${{ steps.sync.outputs.code }}" = 2 ] || [ "${{ steps.check.outputs.code }}" != 0 ]; then
+            title="Update upstream skills (needs fixing)"; draft="--draft"
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git add -A
+          git commit -qm "$title"
+          git push -f origin "$BRANCH"
+          if gh pr view "$BRANCH" --json state -q .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$BRANCH" --title "$title" --body-file "$body"
+          else
+            gh pr create --head "$BRANCH" --title "$title" --body-file "$body" $draft
+          fi

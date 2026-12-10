@@ -1,0 +1,12 @@
+diff --git a/pr/SKILL.md b/pr/SKILL.md
+index 84dd4fb..3f6f3c2 100644
+--- a/pr/SKILL.md
++++ b/pr/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: pr
+-description: "Use when writing a PR body."
++description: "Use when writing a PR body outside /poteto-mode. Inside poteto-mode, its Opening a PR playbook owns the body and already carries this skill's door call and Summary visual."
+ metadata:
+   credits:
+     skill: show-me

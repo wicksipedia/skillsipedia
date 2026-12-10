@@ -1,0 +1,27 @@
+diff --git a/triage/AGENT-BRIEF.md b/triage/AGENT-BRIEF.md
+index 1462fcd..ee08b56 100644
+--- a/triage/AGENT-BRIEF.md
++++ b/triage/AGENT-BRIEF.md
+@@ -32,6 +32,13 @@ The agent needs to know when it's done. Every agent brief must have concrete, te
+ - **Good:** "Running `gh issue list --label needs-triage` returns issues that have been through initial classification"
+ - **Bad:** "Triage should work correctly"
+ 
++### A Proof line
++
++Name the surface an agent drives to show the work is done on the real artifact, and the result it should observe. Acceptance criteria say what must be true. The Proof says how to see it. For a bug, the Proof is usually the reproduction from the report, now behaving correctly.
++
++- **Good:** "Run `skills list` against the fixture repo with a 2,000-char description and see it end in `...` at 1,024 chars."
++- **Bad:** "Unit tests pass."
++
+ ### Explicit scope boundaries
+ 
+ State what is out of scope. This prevents the agent from gold-plating or making assumptions about adjacent features.
+@@ -62,6 +69,8 @@ Be specific about edge cases and error conditions.
+ - [ ] Specific, testable criterion 2
+ - [ ] Specific, testable criterion 3
+ 
++**Proof:** the surface to drive and the result to observe
++
+ **Out of scope:**
+ - Thing that should NOT be changed or addressed in this issue
+ - Adjacent feature that might seem related but is separate

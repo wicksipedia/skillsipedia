@@ -1,0 +1,13 @@
+diff --git a/ask-matt/SKILL.md b/ask-matt/SKILL.md
+index 4bfeeb6..d617be6 100644
+--- a/ask-matt/SKILL.md
++++ b/ask-matt/SKILL.md
+@@ -8,6 +8,8 @@ disable-model-invocation: true
+ 
+ You don't remember every skill, so ask.
+ 
++This repo also has pstack installed. For a question that spans both packs (building, verifying, or merging what these skills planned), route to `/flow` instead.
++
+ Before stating what a skill does or recommending a step be skipped, read that skill's SKILL.md: the summaries here are for orientation only.
+ 
+ A **flow** is a path through the skills. Most paths run along one **main flow**, and two **on-ramps** merge onto it. Everything else is standalone, or a vocabulary layer that runs underneath.

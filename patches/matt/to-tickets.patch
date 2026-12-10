@@ -1,0 +1,143 @@
+diff --git a/to-tickets/SKILL.md b/to-tickets/SKILL.md
+index a31c1a4..403dd93 100644
+--- a/to-tickets/SKILL.md
++++ b/to-tickets/SKILL.md
+@@ -16,12 +16,14 @@ The issue tracker and triage label vocabulary should have been provided to you.
+ 
+ Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments.
+ 
+-### 2. Explore the codebase (optional)
++### 2. Explore the codebase and sketch the shape
+ 
+ If you have not already explored the codebase, do so to understand the current state of the code. Ticket titles and descriptions should use the project's domain glossary vocabulary, and respect ADRs in the area you're touching.
+ 
+ Look for opportunities to prefactor the code to make the implementation easier. "Make the change easy, then make the easy change."
+ 
++Then write a **shape sketch** of a few lines: the data shape the change introduces, and the **seams** it will live at (name them by concept, such as "definition stripping" or "span rewriting", not by file path). Settle the shape, not the code. Leave competing designs and implementation choices to build time. Cut the slices along these seams, so one design decision doesn't quietly complete several tickets.
++
+ ### 3. Draft vertical slices
+ 
+ Break the work into **tracer bullet** tickets.
+@@ -29,9 +31,12 @@ Break the work into **tracer bullet** tickets.
+ <vertical-slice-rules>
+ 
+ - Each slice cuts a narrow but COMPLETE path through every layer (schema, API, UI, tests): vertical, NOT a horizontal slice of one layer
+-- A completed slice is demoable or verifiable on its own
++- A completed slice is demoable or verifiable on its own, and the ticket says how (its **Proof** line)
+ - Each slice is sized to fit in a single fresh context window
+ - Any prefactoring should be done first
++- **Every acceptance criterion has exactly one owning ticket.** If two tickets would assert the same behaviour, keep it in the earlier one
++- If one design choice would make a later ticket's criteria pass on its own, those criteria belong in the earlier ticket
++- A criterion that stops user input from becoming markup, code, or a query (escaping, quoting, sanitising) belongs to the ticket that first emits that output, never to a later hardening ticket. Otherwise the earlier ticket ships an injection hole
+ 
+ </vertical-slice-rules>
+ 
+@@ -46,11 +51,18 @@ Present the proposed breakdown as a numbered list. For each ticket, show:
+ - **Title**: short descriptive name
+ - **Blocked by**: which other tickets (if any) must complete first
+ - **What it delivers**: the end-to-end behaviour this ticket makes work
++- **Touches**: the seams from the shape sketch that this ticket changes
++- **Proof**: how an agent shows it works on the real artifact, not a proxy. Name the surface (browser route, CLI command, API call, script) and the observable result (the value, screen, or output a person would check). Add the test seam when one is obvious. "Tests pass" or "it compiles" is not a Proof.
++  - If the ticket adds a regex or scanner that runs over user input, its Proof includes a timing check: an adversarial input of at least 64 KB (long runs of the characters the pattern backtracks on, such as spaces) finishes in well under a second.
++
++Before you show the breakdown, **dry-run every Proof** against the current code. It must fail, and for the reason you predicted. A Proof that passes already, errors for another reason, or selects zero tests (a name filter that matches nothing and still exits 0) is broken: fix it before the user sees it.
+ 
+ Ask the user:
+ 
+ - Does the granularity feel right? (too coarse / too fine)
+ - Are the blocking edges correct: does each ticket only depend on tickets that genuinely gate it?
++- Is each Proof something you would accept as evidence the ticket is done?
++- Do any two tickets touch the same seam without a blocking edge between them? Those can't run in parallel.
+ - Should any tickets be merged or split further?
+ 
+ Iterate until the user approves the breakdown.
+@@ -74,11 +86,15 @@ Do NOT close or modify any parent issue.
+ 
+ **Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)".
+ 
++**Touches:** the seams this ticket changes, from the shape sketch.
++
+ **Status:** ready-for-agent
+ 
+ - [ ] Acceptance criterion 1
+ - [ ] Acceptance criterion 2
+ 
++**Proof:** the surface to drive and the observable result that shows it works (plus the test seam, if one is obvious).
++
+ </local-ticket-template>
+ 
+ <issue-template>
+@@ -96,10 +112,18 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
+ - [ ] Criterion 1
+ - [ ] Criterion 2
+ 
++## Proof
++
++The surface to drive and the observable result that shows it works on the real artifact (plus the test seam, if one is obvious). Implementers verify against this before calling the ticket done.
++
++## Touches
++
++The seams this ticket changes, from the shape sketch.
++
+ ## Blocked by
+ 
+ - A reference to each blocking ticket, or "None (can start immediately)". Omit this section when blockers were set as native edges.
+ 
+ </issue-template>
+ 
+-In either form, avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
++In either form, avoid specific file paths or code snippets: they go stale fast. The Proof line is the exception: it may name the exact commands and fixture paths needed to run it. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+diff --git a/to-tickets/WORKING-A-TICKET.md b/to-tickets/WORKING-A-TICKET.md
+new file mode 100644
+index 0000000..9f0ae0d
+--- /dev/null
++++ b/to-tickets/WORKING-A-TICKET.md
+@@ -0,0 +1,48 @@
++# Working a ticket
++
++Rules for anyone implementing a ticket that `to-tickets` cut. `implement` and `implement-spec` follow them, and so does any build that starts from one of these tickets. The spec is the source of truth, and a ticket only moves toward it.
++
++## 1. Before you start, run the gate
++
++Run the ticket's Proof against the current code, before writing anything.
++
++- **Some checks fail** (the normal case). Build only the failing criteria.
++- **Every check passes.** Don't close the ticket. It is now a **verify-only** ticket. Run its Proof, then run `code-review`'s Spec axis against this ticket's criteria. If the Spec axis finds a gap, the gap is this ticket's work. If it finds none, close the ticket and name the commit that satisfied it: "satisfied by #01 (`abc123`), verified here".
++
++The gate can narrow a ticket. It never widens one.
++
++## 2. Build only what you own
++
++Each acceptance criterion belongs to exactly one ticket. Write code only to turn **your own** ticket's criteria green.
++
++- You notice another ticket's criterion failing. Note it in your report and leave it.
++- Another ticket's checks go green as a side effect of your work. Fine. Don't claim it: your PR doesn't say it closes that ticket. Add a note to that ticket: "criteria 1–3 green at `abc123`, side effect of #01". Its own gate handles it when its turn comes.
++
++## 3. New behaviour goes through the spec
++
++Your design may reveal a behaviour that no ticket's criteria describe.
++
++- If the spec already says it, add it to the ticket that owns that part of the spec, quoting the spec line.
++- If the spec doesn't say it, it is a new decision, not an implementation detail. Amend the spec and cut a new ticket with its own Proof, Touches, and blocking edges. With a human present, ask first. Unattended, mark the decision `ASSUMED (evidence: …)` in the spec and carry on.
++
++Never fold new behaviour into the ticket you happen to be holding.
++
++## 4. Stop on a contradiction
++
++If satisfying your ticket would break a criterion owned by another ticket (open or closed), stop. That is a spec conflict, not a choice for the implementer. Report both criteria and the case where they disagree. With a human present, wait for the call. Unattended, pick the reading the spec supports best, amend the spec with an `ASSUMED` note, and record it in your report.
++
++## 5. Re-run every earlier Proof when you close
++
++Closing a ticket re-runs the Proof of every ticket closed before it, not just your own. A green suite plus your own Proof isn't enough. Another ticket's Proof catches the regression you didn't think to test for. Keep the Proofs as runnable commands (one script that runs them all is best) so this stays cheap.
++
++## 6. Shared seams don't run in parallel
++
++Two tickets whose **Touches** lines name the same seam must not be built at the same time, even if neither blocks the other. Treat a shared seam as a blocking edge: the lower-numbered ticket goes first.
++
++## 7. Every bug found in review gets a test
++
++When `code-review`, `interrogate`, a delegate or any other reviewer finds a bug in your diff, the fix lands with a test that fails without it. Check it: remove or revert the guard, watch the test fail, put the guard back. A fix that a reviewer reproduced by hand but no test pins will come back, as it did in the field tests.
++
++## 8. A new feature goes into the verify skill's feature map
++
++If your ticket adds or changes a user-facing feature and the project has a `verify` skill with a feature map, add or update that feature's entry in the same PR, and drive it once through the skill. Periodic upkeep of the whole map is `/maintain-verification-skill` (stage 7b in `/flow`).

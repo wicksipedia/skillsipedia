@@ -1,0 +1,12 @@
+diff --git a/diagnosing-bugs/SKILL.md b/diagnosing-bugs/SKILL.md
+index d039541..2605fd1 100644
+--- a/diagnosing-bugs/SKILL.md
++++ b/diagnosing-bugs/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: diagnosing-bugs
+-description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
++description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow. Not inside /poteto-mode, whose Bug fix and Perf issue playbooks own that work.
+ ---
+ 
+ # Diagnosing Bugs

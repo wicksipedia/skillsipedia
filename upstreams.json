@@ -1,0 +1,45 @@
+{
+  "sources": {
+    "matt": {
+      "repo": "https://github.com/mattpocock/skills",
+      "branch": "main",
+      "ref": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "skills": [
+        "skills/engineering",
+        "skills/productivity"
+      ],
+      "license": "LICENSE"
+    },
+    "pstack": {
+      "repo": "https://github.com/backnotprop/pstack",
+      "branch": "main",
+      "ref": "16c0dd4f8ba0b3a56e73216298948df6950f2d55",
+      "skills": [
+        "skills"
+      ],
+      "agents": "agents",
+      "exclude": [
+        "tdd",
+        "teach"
+      ],
+      "license": "LICENSE"
+    }
+  },
+  "lint": {
+    "prefix_allowed": [
+      "pstack"
+    ],
+    "command_refs": [
+      "rules/AGENTS-block.md",
+      "skills/flow/SKILL.md"
+    ],
+    "builtin_commands": [
+      "loop",
+      "clear",
+      "compact",
+      "plugin",
+      "init",
+      "review"
+    ]
+  }
+}
