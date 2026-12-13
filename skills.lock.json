@@ -21,6 +21,9 @@
     "bro": {
       "source": "pstack"
     },
+    "checkup": {
+      "source": "own"
+    },
     "code-review": {
       "source": "matt"
     },

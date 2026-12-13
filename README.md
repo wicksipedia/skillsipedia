@@ -35,6 +35,8 @@ To update, run `git pull`. Links pick up the new files straight away. Rerun `ins
 
 Then run these once in each repo: `/setup-matt-pocock-skills`, `/setup-pstack`, `/create-verification-skill`. Run `/flow` to start work.
 
+`/checkup` runs `--check` and then reports which of those three a repo still needs.
+
 To install the skills alone, without the rules block or agents, use `npx skills add wicksipedia/skillsipedia`. (Tested with `--list` against a local checkout, where it finds all 86 skills.)
 
 ### Which skill wins
@@ -55,6 +57,7 @@ pstack ships its own `tdd` and `teach`. This repo leaves them out (`exclude` in 
 | `benchmark-checklist` | [pstack](https://github.com/backnotprop/pstack) | Vet a perf measurement (limiter, tuning, limits, errors, repeatability, relevance, and whether the work happened) before you report or act on it. |
 | `blast-radius` | [pstack](https://github.com/backnotprop/pstack) | Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it's safe because of by running real code instead of writing it up. |
 | `bro` | [pstack](https://github.com/backnotprop/pstack) | Restate the last message in plain human language, with no jargon. |
+| `checkup` | this repo | Confirm a machine and a repo are set up: the skillsipedia install, the model settings, the repo's engineering config, and a verification skill. |
 | `code-review` | [matt](https://github.com/mattpocock/skills) | Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). |
 | `codebase-design` | [matt](https://github.com/mattpocock/skills) | Shared vocabulary for designing deep modules. |
 | `comment-cleanup` | this repo | Clean up code comments — remove AI-generated over-commenting, narration, and noise while preserving comments that carry real context, and rewrite survivors in ASD-STE100. |

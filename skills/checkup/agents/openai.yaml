@@ -1,0 +1,3 @@
+# Keep in sync with disable-model-invocation in SKILL.md.
+policy:
+  allow_implicit_invocation: false
