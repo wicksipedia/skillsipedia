@@ -16,3 +16,4 @@ jobs:
           home="$(mktemp -d)"
           ./install.sh --home "$home"
           ./install.sh --home "$home" | tail -1 | grep -q '^0 changes'
+          ./install.sh --home "$home" --check

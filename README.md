@@ -27,7 +27,9 @@ The installer:
 - moves any folder it would replace into `~/.agents/.skillsipedia-backup/<time>/`, and drops those skills from the `npx skills` lock file, so `npx skills update` won't overwrite them
 - replaces a directory that links to another checkout, as `~/.claude/output-styles` often does, with a real directory, and moves the link itself into the backup. The files it pointed at stay where they are
 
-You can rerun it any time; a second run changes nothing. `--dry-run` shows the plan, `--copy` copies instead of linking, `--no-rules` leaves your instruction files alone, and `--uninstall` removes everything it added. Uninstalling doesn't restore the backups, so move those back by hand.
+You can rerun it any time; a second run changes nothing. `--dry-run` shows the plan, `--copy` copies instead of linking, `--no-rules` leaves your instruction files alone, `--check` reports what's wrong without writing, and `--uninstall` removes everything it added. Uninstalling doesn't restore the backups, so move those back by hand.
+
+Run `--check` when a skill behaves oddly on a machine. It compares what's installed against what this checkout ships, and catches a missing or misdirected link, a skills directory that now links to another checkout, another pack's skill under one of our names, and a stale rules block. Each `FAIL` line names its fix, and one FAIL sets the exit code to 1. It reads the manifest, so it compares links or copies to match the last install.
 
 To update, run `git pull`. Links pick up the new files straight away. Rerun `install.sh` when skills are added or removed.
 
