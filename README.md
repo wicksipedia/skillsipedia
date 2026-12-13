@@ -37,7 +37,7 @@ Then run these once in each repo: `/setup-matt-pocock-skills`, `/setup-pstack`, 
 
 `/checkup` runs `--check` and then reports which of those three a repo still needs.
 
-To install the skills alone, without the rules block or agents, use `npx skills add wicksipedia/skillsipedia`. (Tested with `--list` against a local checkout, where it finds all 86 skills.)
+To install the skills alone, without the rules block or agents, use `npx skills add wicksipedia/skillsipedia`.
 
 ### Which skill wins
 
@@ -208,6 +208,6 @@ You can run the same thing locally: `scripts/sync.ts update`, or `scripts/sync.t
 
 Matt Pocock's skills and pstack are MIT. Their licence texts are in `LICENSES/`.
 
-pocoteto has no licence yet. `flow`, the patches in `patches/matt/` and `rules/AGENTS-block.md` come from it, so keep this repo private until pocoteto adds a licence or those parts are rewritten.
+`flow`, the patches in `patches/matt/` and `rules/AGENTS-block.md` start from [pocoteto](https://github.com/moedesux/pocoteto-skills), which has no licence. They are credited here and in the opening list.
 
 `skills.lock.json` labels `flow` as `own` only because no upstream in `upstreams.json` ships it.
