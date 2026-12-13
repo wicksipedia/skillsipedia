@@ -12,7 +12,7 @@ Report what is set up, what is missing, and the command that fixes each gap. Run
 
 Read `~/.agents/.skillsipedia.json` and take its `repo` field, the checkout the installer ran from. A missing file means nothing here comes from skillsipedia; a missing `<repo>/install.sh` means the checkout moved. In both cases, say so and go to step 2.
 
-Run `<repo>/install.sh --check`. It writes nothing. It prints one `FAIL` or `WARN` line per problem, each with its fix, and ends with `ok` or `N problems`. Pass those lines on as they come, and keep the exit code: 1 means a FAIL.
+Run `<repo>/install.sh --check`. It writes nothing. It prints one `FAIL` or `WARN` line per problem, each with its fix, and ends with `ok`, `ok, N warnings`, or `N failures` (plus any warnings). Pass those lines on as they come, and keep the exit code: 1 means a FAIL.
 
 ## 2. The setup for this repo
 

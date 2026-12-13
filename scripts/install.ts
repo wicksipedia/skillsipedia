@@ -485,8 +485,12 @@ function main(): number {
   if (check) {
     const found = [...new Installer(home, readManifest(home).copy ?? false, true).problems(items), ...gitWarnings()];
     for (const line of found) console.log(line);
-    console.log(found.length === 0 ? "ok" : `${found.length} problems`);
-    return found.some((l) => l.startsWith("FAIL")) ? 1 : 0;
+    const fails = found.filter((l) => l.startsWith("FAIL")).length;
+    const warns = found.length - fails;
+    const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+    if (fails === 0) console.log(warns === 0 ? "ok" : `ok, ${plural(warns, "warning")}`);
+    else console.log(plural(fails, "failure") + (warns ? `, ${plural(warns, "warning")}` : ""));
+    return fails ? 1 : 0;
   }
 
   const inst = new Installer(home, copy, dryRun);
