@@ -7,7 +7,7 @@ One set of agent skills for Claude Code, Codex and any harness that reads `~/.ag
 - [pocoteto](https://github.com/moedesux/pocoteto-skills), which first blended the two: the `/flow` router, the edits in `patches/matt/`, and the rules block all start from its work.
 - Your own skills: any folder in `skills/` that no upstream ships.
 
-The ticket's **Proof** line joins the two packs: work isn't done until someone has observed it on that surface. `rules/AGENTS-block.md` holds the rules that make them work together.
+`rules/AGENTS-block.md` holds the rules that make the packs work together.
 
 ## Install
 
@@ -80,11 +80,6 @@ You can run the same thing locally: `scripts/sync.py update`, or `scripts/sync.p
 - a skill other than pstack's uses a `pstack:` prefix
 - `/flow` or the rules block names a command no skill provides
 
-### GitHub settings
-
-- Under Settings → Actions → General, turn on **Allow GitHub Actions to create and approve pull requests**. Without it, the update workflow can't open its PR.
-- A PR opened by the workflow's token doesn't start other workflows. That's why the update job runs `check` itself and puts the result in the PR body. Your own pushes to the branch run `check.yml` as usual.
-- In a public repo, GitHub disables scheduled workflows after 60 days with no repo activity. If the weekly PRs stop, re-enable the workflow in the Actions tab.
 
 ## Licences
 
