@@ -1,2 +1,2 @@
 #!/usr/bin/env bash
-exec python3 "$(dirname "$0")/scripts/install.py" "$@"
+exec bun "$(dirname "$0")/scripts/install.ts" "$@"

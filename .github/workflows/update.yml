@@ -18,20 +18,20 @@ jobs:
       BRANCH: upstream-update
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: oven-sh/setup-bun@v2
         with:
-          python-version: "3.12"
+          bun-version: "1.4.5"
       - name: Merge upstream changes
         id: sync
         run: |
           set +e
-          python3 scripts/sync.py update --summary "$RUNNER_TEMP/summary.md"
+          bun scripts/sync.ts update --summary "$RUNNER_TEMP/summary.md"
           echo "code=$?" >> "$GITHUB_OUTPUT"
       - name: Check
         id: check
         run: |
           set +e
-          python3 scripts/sync.py check > "$RUNNER_TEMP/check.txt"
+          bun scripts/sync.ts check > "$RUNNER_TEMP/check.txt"
           echo "code=$?" >> "$GITHUB_OUTPUT"
       - name: Open or refresh the PR
         run: |
