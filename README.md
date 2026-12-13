@@ -19,9 +19,11 @@ git clone https://github.com/wicksipedia/skillsipedia ~/Developer/skillsipedia
 The installer:
 
 - links each skill into `~/.agents/skills` (Codex and others) and `~/.claude/skills` (Claude Code)
+- links each output style into `~/.claude/output-styles`, and the skill generated from it into `~/.agents/skills`, so harnesses without output styles still get the style
 - links pstack's `poteto-agent` and `comment-sicko` into `~/.claude/agents`
 - writes the rules block into `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`, between `skillsipedia:start` and `skillsipedia:end` markers. When either file is a symlink, the installer writes the file it points to, once.
 - moves any folder it would replace into `~/.agents/.skillsipedia-backup/<time>/`, and drops those skills from the `npx skills` lock file, so `npx skills update` won't overwrite them
+- replaces a directory that links to another checkout, as `~/.claude/output-styles` often does, with a real directory, and moves the link itself into the backup. The files it pointed at stay where they are
 
 You can rerun it any time; a second run changes nothing. `--dry-run` shows the plan, `--copy` copies instead of linking, `--no-rules` leaves your instruction files alone, and `--uninstall` removes everything it added. Uninstalling doesn't restore the backups, so move those back by hand.
 
@@ -40,6 +42,8 @@ pstack ships its own `tdd` and `teach`. This repo leaves them out (`exclude` in 
 | Path | What it is |
 | --- | --- |
 | `skills/` | Every skill that gets installed. Edit skills here. |
+| `output-styles/` | The Claude Code output styles. Edit styles here. |
+| `style-skills/<slug>/` | Each output style as a skill, for harnesses with no output styles. Generated. |
 | `upstreams.json` | Each upstream's repo, pinned commit, skill folders and excludes. |
 | `patches/<source>/<skill>.patch` | Our edits to upstream skills, generated from `skills/`. Read these to see what we changed. |
 | `skills.lock.json` | Where each skill comes from: `matt`, `pstack` or `own`. Generated. |
@@ -56,6 +60,16 @@ Make `skills/<name>/SKILL.md` with `name: <name>` in its front matter, then run 
 ### Edit an upstream skill
 
 Edit it in `skills/`, then run `scripts/sync.py repatch`. That rewrites the skill's patch, which shows reviewers your change against upstream.
+
+### Output styles
+
+`output-styles/` holds the Claude Code output styles. To add one, drop a `<Name>.md` file in there with `name` and `description` in its front matter, then run `scripts/sync.py repatch`.
+
+`repatch` writes a matching skill to `style-skills/<slug>/`, where the slug is the filename in lower case. Codex and the other harnesses have no output styles, so they get the same body as a skill, with `disable-model-invocation: true` so only you trigger it. Don't edit `style-skills/` by hand. `check` fails when it no longer matches `output-styles/`, and `repatch` puts it back.
+
+The installer links each style skill into `~/.agents/skills` only. Claude Code reads the output style itself, so a style skill there would show you each style twice. A style slug can't match a folder in `skills/`, because both would install to the same path.
+
+`npx skills add` reads `skills/` only, so it installs no style skills. Use `install.sh` for those.
 
 ### Updating from upstream
 
@@ -75,6 +89,8 @@ You can run the same thing locally: `scripts/sync.py update`, or `scripts/sync.p
 
 - a skill in `skills/` doesn't equal its upstream at the pin plus its patch
 - the lock file is stale
+- `style-skills/` differs from what `output-styles/` generates
+- a style has no front matter `name` or `description`, or its slug matches a folder in `skills/`
 - a skill has no front matter `name` or `description`
 - a file has conflict markers
 - a skill other than pstack's uses a `pstack:` prefix

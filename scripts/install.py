@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Install this repo's skills, agents and rules block for every agent harness.
+"""Install this repo's skills, output styles, agents and rules block for every agent harness.
 
   ./install.sh               link skills into ~/.agents/skills and ~/.claude/skills,
-                             agents into ~/.claude/agents, and write the rules block
+                             output styles into ~/.claude/output-styles and their
+                             generated skills into ~/.agents/skills, agents into
+                             ~/.claude/agents, and write the rules block
   ./install.sh --copy        copy instead of link (a `git pull` then needs a reinstall)
   ./install.sh --no-rules    leave CLAUDE.md and AGENTS.md alone
   ./install.sh --dry-run     print what would change
@@ -12,6 +14,10 @@
 Safe to rerun. Anything it would replace that it didn't install goes to
 ~/.agents/.skillsipedia-backup/<time>/. A manifest at ~/.agents/.skillsipedia.json
 records what it installed, so a rerun removes skills this repo no longer ships.
+
+A directory it installs into can itself be a link to another checkout, as
+~/.claude/output-styles often is. The installer backs up that link and makes a
+real directory, because a link written inside it would land in the other checkout.
 """
 from __future__ import annotations
 
@@ -37,6 +43,8 @@ class Installer:
         self.owned = set(self.old.get("paths", []))
         self.installed: list[str] = []
         self.log: list[str] = []
+        self.remade: set[Path] = set()
+        self.backed_up = False
 
     def act(self, msg: str, fn=None) -> None:
         self.log.append(msg)
@@ -54,19 +62,50 @@ class Installer:
         elif dest.exists():
             shutil.rmtree(dest)
 
+    def real_dir(self, d: Path) -> bool:
+        """Make d a directory this installer owns. True when d now starts empty.
+
+        A link here points at somebody else's checkout, so anything written
+        inside d would land there. Move the link aside and make a real
+        directory. Each directory is handled once, a dry run included.
+        """
+        if d in self.remade:
+            return True
+        if not d.is_symlink():
+            return False
+        self.remade.add(d)
+        if self.is_ours(d):
+            msg = f"unlink {d}, which points into this repo"
+            def aside():
+                d.unlink()
+        else:
+            where = self.backup / d.parent.relative_to(self.home) / d.name
+            self.backed_up = True
+            msg = f"back up the link {d} -> {where}"
+            def aside():
+                where.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(d), str(where))  # the link, not the files it points at
+        def swap():
+            aside()
+            d.mkdir(parents=True)
+        self.act(f"{msg}, then make it a real directory", swap)
+        return True
+
     def place(self, src: Path, dest: Path) -> None:
         self.installed.append(str(dest))
-        if dest.is_symlink() and Path(os.readlink(dest)) == src:
-            return
-        if dest.exists() or dest.is_symlink():
-            if self.is_ours(dest):
-                self.act(f"replace {dest}", lambda: self.remove(dest))
-            else:
-                where = self.backup / dest.parent.relative_to(self.home) / dest.name
-                def move():
-                    where.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.move(str(dest), str(where))
-                self.act(f"back up {dest} -> {where}", move)
+        if not self.real_dir(dest.parent):  # a remade parent holds nothing to replace
+            if dest.is_symlink() and Path(os.readlink(dest)) == src:
+                return
+            if dest.exists() or dest.is_symlink():
+                if self.is_ours(dest):
+                    self.act(f"replace {dest}", lambda: self.remove(dest))
+                else:
+                    where = self.backup / dest.parent.relative_to(self.home) / dest.name
+                    self.backed_up = True
+                    def move():
+                        where.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.move(str(dest), str(where))
+                    self.act(f"back up {dest} -> {where}", move)
         def put():
             dest.parent.mkdir(parents=True, exist_ok=True)
             if self.copy:
@@ -77,8 +116,11 @@ class Installer:
 
     def prune(self) -> None:
         keep = set(self.installed)
-        for p in self.owned - keep:
+        for p in sorted(self.owned - keep):
             dest = Path(p)
+            if dest.parent.is_symlink():
+                self.log.append(f"skip {dest}: {dest.parent} is a link to another checkout now")
+                continue
             if dest.exists() or dest.is_symlink():
                 if self.is_ours(dest):
                     self.act(f"remove {dest} (no longer shipped)", lambda d=dest: self.remove(d))
@@ -93,6 +135,7 @@ class Installer:
         hit = sorted(n for n in names if n in table)
         if not hit:
             return
+        self.backed_up = True
         def write():
             self.backup.mkdir(parents=True, exist_ok=True)
             shutil.copy2(lock, self.backup / ".skill-lock.json")
@@ -157,13 +200,20 @@ def main() -> int:
         inst.act(f"remove {inst.manifest_path}", lambda: inst.manifest_path.unlink(missing_ok=True))
     else:
         skills = sorted(p for p in (ROOT / "skills").iterdir() if (p / "SKILL.md").exists())
+        styles = sorted((ROOT / "output-styles").glob("*.md"))
+        style_skills = sorted(p.parent for p in (ROOT / "style-skills").glob("*/SKILL.md"))
         for target in (home / ".agents" / "skills", home / ".claude" / "skills"):
             for s in skills:
                 inst.place(s, target / s.name)
+        for f in styles:
+            inst.place(f, home / ".claude" / "output-styles" / f.name)
+        # Claude Code reads the style itself, so the generated skill goes to the others only.
+        for s in style_skills:
+            inst.place(s, home / ".agents" / "skills" / s.name)
         for agent in sorted((ROOT / "agents").glob("*.md")):
             inst.place(agent, home / ".claude" / "agents" / agent.name)
         inst.prune()
-        inst.drop_lock_entries({s.name for s in skills})
+        inst.drop_lock_entries({s.name for s in skills} | {s.name for s in style_skills})
         rules = [] if a.no_rules else inst.rules(rule_files)
         inst.save(rules or inst.old.get("rules", []))
 
@@ -173,7 +223,7 @@ def main() -> int:
     print(f"{'Dry run: ' if a.dry_run else ''}{len(changes)} changes."
           + ("" if a.uninstall or a.dry_run else
              " Restart open agent sessions. In each repo: /setup-matt-pocock-skills, /setup-pstack, /create-verification-skill."))
-    if inst.backup.exists():
+    if inst.backed_up and not a.dry_run:
         print(f"Replaced files are in {inst.backup}")
     return 0
 
