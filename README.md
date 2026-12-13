@@ -63,7 +63,7 @@ pstack ships its own `tdd` and `teach`. This repo leaves them out (`exclude` in 
 | `desert-mode` | output style | Switch to the Desert Mode reply style: Tokens are water. |
 | `diagnosing-bugs` | [matt](https://github.com/mattpocock/skills) (edited) | Diagnosis loop for hard bugs and performance regressions. |
 | `domain-modeling` | [matt](https://github.com/mattpocock/skills) | Build and sharpen a project's domain model. |
-| `eli5` | output style | Switch to the ELI5 reply style: keep it simple pls. |
+| `eli5-mode` | output style | Switch to the ELI5 reply style: keep it simple pls. |
 | `figure-it-out` | [pstack](https://github.com/backnotprop/pstack) | Design an auditable playbook when no narrower one fits: a large migration, an ambitious multi-part change, or work a human reviews after stepping away. |
 | `flow` | this repo | Router for the combined Matt Pocock skills + pstack setup. |
 | `grill-me` | [matt](https://github.com/mattpocock/skills) | A relentless interview to sharpen a plan or design. |
