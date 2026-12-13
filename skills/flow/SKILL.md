@@ -17,7 +17,7 @@ pstack is installed as loose skills from the official mirror (`backnotprop/pstac
 
 | Stage | Command | Hands the next stage |
 | --- | --- | --- |
-| 0. Once per repo | `/setup-matt-pocock-skills`, `/setup-pstack`, `/create-verification-skill` | Tracker and doc locations, model roles, a project `verify` skill |
+| 0. Once per repo | `/setup-matt-pocock-skills`, `/setup-pstack`, `/create-verification-skill`, then `/checkup` to confirm | Tracker and doc locations, model roles, a project `verify` skill |
 | 0b. Optional, once per repo | `/create-formal-verification-skill` | A project skill, named for the area it covers, that model-checks or proves one property tests rarely reach (a race, an invariant). It sits beside a ticket's Proof, never in place of it |
 | 1. Align | `/grill-with-docs` (or `/grill-me` for non-code) | Decisions in the conversation, `GLOSSARY.md` terms, ADRs |
 | 1b. Too big for one session | `/wayfinder` | A map of decision tickets, resolved one at a time, then back to stage 2 |
@@ -56,6 +56,7 @@ The intent is already clear in these cases, so start at `/poteto-mode` directly.
 - Stop now, resume later in a fresh agent: `/handoff` writes the document. Inside poteto-mode, say "pause safely" and its Pause playbook leaves the branch resumable.
 - Pick up someone else's work: `/poteto-mode pick up <branch or transcript>`.
 - Catch up on a long chat: `/ketchup`.
+- A skill doesn't load, the rules look out of date, or you're on a new machine: `/checkup` reports what the install or this repo's setup is missing.
 
 ## Rules of thumb
 
