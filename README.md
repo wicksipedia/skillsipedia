@@ -89,7 +89,7 @@ pstack ships its own `tdd` and `teach`. This repo leaves them out (`exclude` in 
 | `no-comments` | [pstack](https://github.com/backnotprop/pstack) | Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints. |
 | `no-prose` | [pstack](https://github.com/backnotprop/pstack) | Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. |
 | `poteto-help` | [pstack](https://github.com/backnotprop/pstack) | Guides users through pstack setup, /poteto-mode, and picking the skill, playbook, or principle for a task. |
-| `poteto-mode` | [pstack](https://github.com/backnotprop/pstack) | poteto's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. |
+| `poteto-mode` | [pstack](https://github.com/backnotprop/pstack) (edited) | poteto's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. |
 | `pr` | [matt](https://github.com/mattpocock/skills) (edited) | Use when writing a PR body outside /poteto-mode. |
 | `principle-attack-the-premise` | [pstack](https://github.com/backnotprop/pstack) | Apply when two or more fixes that share one premise have failed the same gate. |
 | `principle-boundary-discipline` | [pstack](https://github.com/backnotprop/pstack) | Apply when wiring validation, error handling, or framework adapters. |

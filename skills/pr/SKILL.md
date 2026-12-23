@@ -14,12 +14,11 @@ Use this template for writing the PR body:
 ```markdown
 ## Summary
 
-<diagram, diff-sketch, or tree>
+<brief summary or small visual>
 
 ## Evidence
 
-- **Before:** <screenshot/output/failing test run>
-  **After:** <screenshot/output/passing test run>
+<State what happened before and after. Link any verified PR artifacts here.>
 
 ## Merge Danger
 
@@ -157,11 +156,9 @@ You may use one of these, you may use several, it is unlikely you will use all o
 
 ### Evidence
 
-Concrete evidence that the change works. Show a before and after.
+Name the check and describe what you observed before and after. For example, “At 375 px the Save button was clipped. It now fits without scrolling.”
 
-Screenshots are S-tier - when the environment is set up for it and the change is visual.
-
-Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
+Follow [Publish evidence](artifacts.md) for screenshots, demos and long reports. Keep the result in this section even if the upload fails.
 
 ### Merge Danger
 
