@@ -40,7 +40,11 @@ Give each reviewer the same pinned scope and source material, their brief and a 
 
 ## Verify and draft
 
-Check each claim against the pinned code, including callers, guards and tests. Compare with the base to exclude unrelated pre-existing issues. Reproduce behavioural failures when feasible in an isolated environment without credentials or production access. Distinguish observed failures from code inspection. Keep unverified concerns private or frame genuine requirements questions as questions.
+Check each claim against the pinned code, including callers, guards and tests. Compare with the base to exclude unrelated pre-existing issues. Reproduce behavioural failures when feasible in an isolated environment without credentials or production access. Label the evidence for each claim in the private report and wherever it affects the public decision.
+
+- **Reproduced** means you observed the failure. Name the check and result.
+- **Confirmed by inspection** means you traced the relevant path through the code. Identify the condition and consequence.
+- **Unverified** means evidence is missing. Keep speculation private. Raise material uncertainty as a verification gap or a specific question, never as a confirmed defect.
 
 Resolve disagreements from evidence. Keep a proven finding even if only one reviewer saw it. Combine duplicate causes into one proposed comment while retaining each review axis and attribution in the private report. Drop disproven claims and record why. Keep sensitive security details private and flag them for a confidential review channel. Exclude them from public drafts and bulk approval.
 
@@ -54,7 +58,17 @@ Keep simple comments to one or two sentences. Use bullets for distinct issues or
 
 For a complex interaction, include a small Mermaid diagram only if it makes the failure easier to see. For example, use a sequence diagram to show how a late response overwrites a newer result. State the problem in one sentence above the diagram so the comment still makes sense without rendering.
 
-Read the [example reviews and inline comments](references/examples.md) when drafting feedback. Write one overall review per PR. Lead with what must happen before merge, or say "No blockers." Group findings by the action required. Keep severity separate from the merge decision.
+Read the [example reviews and inline comments](references/examples.md) when drafting feedback. Choose one primary category per finding from Correctness, Security, Reliability, Data integrity, Performance, Observability, Maintainability, Accessibility, Testing and Scope. Add a second only when it helps explain the impact.
+
+### Overall review
+
+1. **Lead with the merge recommendation.** Say “Request changes” if any required action remains, or “No blockers” if none remain. If missing evidence prevents a decision, say “Review incomplete” and name the check needed. This recommendation does not authorise a formal GitHub verdict.
+2. **Count open findings by severity.** Count each confirmed, rated finding once, including non-blocking ones. Exclude resolved and tracked items, questions, unverified risks and unrated suggestions. Omit zero counts. Recalculate when the draft changes.
+3. **Make the summary a clickable index.** Group by action. Give each entry a short impact statement, severity when applicable, category and link. Prefer an existing discussion permalink. For new comments, link to the file and line at the reviewed SHA. Use an issue or requirement link for broader findings. Never guess a URL.
+4. **Show the evidence.** Under **Verification**, name the checks that matter and what passed or failed. Under **Verification gaps**, state what you could not check, why and what remains uncertain. Identify assumptions that need confirmation. Omit generic disclaimers.
+5. **End with “Ready to merge when”** if action is required. Give each blocker and required follow-up one testable checklist item. Include any check needed to reach a verdict. State when a verified issue alone suffices. Leave optional work off the checklist.
+
+### Action labels
 
 Use one of these emoji and text pairs for each finding in the summary, inline comments and replies. A shared heading can label a group. Use no other emojis in review text. The 👀 reaction is separate. State severity in words for defects and risks. A medium-severity bug can still block a merge.
 
@@ -67,11 +81,11 @@ Use one of these emoji and text pairs for each finding in the summary, inline co
 | 💬 **Question** | Ask for clarification. If a known defect blocks the merge, label it as a blocker instead. |
 | 💡 **Suggestion** | Offer an alternative approach the author can decline. |
 
-Choose the label by the action required. A GitHub code suggestion can accompany a blocker. Only 🔴 **Blocker** and 🟠 **Follow-up required** prevent a “No blockers” summary.
+Choose the label by the action required. A GitHub code suggestion can accompany a blocker. Only 🔴 **Blocker** and 🟠 **Follow-up required** require changes or tracking before merge. Never infer the action from severity alone.
 
 On the initial review, before publishing and on re-review, check linked issues and thread replies. Open the issue and verify that it tracks the specific work. A promise to file one or an unrelated link leaves the finding open. If you cannot verify the issue, say so. Once verified, change 🟠 **Follow-up required** to 🟢 **Tracked follow-up**, link the issue and update the merge summary and inline draft. If already posted, propose a short acknowledgement in the same thread. Follow the usual approval rules. Do not create issues, resolve threads or change formal review status without permission.
 
-Omit empty sections and avoid repeating inline detail. Use the same merge decision in the private report and public draft.
+Omit empty sections and avoid repeating inline detail. Keep the recommendation consistent with the evidence. If a private concern prevents clearance, withhold a public all-clear and discuss it privately.
 
 - Reply to an existing thread when you can add evidence. Skip duplicates and leave thread resolution to the user.
 - Anchor new comments to the smallest relevant range in the current diff. For a complete, safe replacement on the new side, use a fenced `suggestion` block with the exact replacement, including indentation. Check the result in context.
