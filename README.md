@@ -91,6 +91,7 @@ pstack ships its own `tdd` and `teach`. This repo leaves them out (`exclude` in 
 | `poteto-help` | [pstack](https://github.com/backnotprop/pstack) | Guides users through pstack setup, /poteto-mode, and picking the skill, playbook, or principle for a task. |
 | `poteto-mode` | [pstack](https://github.com/backnotprop/pstack) (edited) | poteto's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. |
 | `pr` | [matt](https://github.com/mattpocock/skills) (edited) | Use when writing a PR body outside /poteto-mode. |
+| `pr-review` | this repo | Review a GitHub PR or stack with independent reviewers, verify findings and draft inline feedback for approval. |
 | `principle-attack-the-premise` | [pstack](https://github.com/backnotprop/pstack) | Apply when two or more fixes that share one premise have failed the same gate. |
 | `principle-boundary-discipline` | [pstack](https://github.com/backnotprop/pstack) | Apply when wiring validation, error handling, or framework adapters. |
 | `principle-build-the-lever` | [pstack](https://github.com/backnotprop/pstack) | Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. |
