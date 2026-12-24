@@ -140,3 +140,9 @@ Can we reuse `canSelectAccount()` here? It already performs these three checks a
 This change ends both sessions. The acceptance criteria only mention dashboard sign-out.
 
 If users should leave both sessions, can we update the acceptance criteria and add a test?
+
+## Overall feedback on an account switch demo
+
+💡 **Suggestion** · UX
+
+At [00:24 in the demo](https://github.com/example/editor/pull/42#issuecomment-123456), the account picker closes and the invitation still says "Accept". People with two accounts have to reopen the picker to check which account will join. Could the button say "Accept as alex@example.com"?

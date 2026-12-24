@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Review a GitHub PR or stack with independent reviewers, verify findings and draft inline feedback for approval. Use for PR reviews, security reviews of a PR, re-reviews and publishing selected review comments. Use code-review for local diffs and pr for writing a PR description.
+description: Review a GitHub PR or stack with independent reviewers, verify findings and draft inline feedback for approval. Watch PR demos and draft timestamped UX feedback. Use for PR reviews, security reviews of a PR, re-reviews and publishing selected review comments. Use code-review for local diffs and pr for writing a PR description.
 ---
 
 # Review a pull request
@@ -24,6 +24,16 @@ Find the linked issue, acceptance criteria, design decisions and repository stan
 - Detect dependent PRs from base branches and stack metadata. With `--stack` or a request for the stack, review each layer against its own base in dependency order. Otherwise use adjacent PRs as context. Attribute each finding to the layer that introduces it and check the combined behaviour.
 - With `--since-last-review`, identify the last reviewed SHA for this reviewer. Compare it to the current head and revisit previous findings against the full current diff. If the baseline is missing or history diverged, disclose that and review the full PR.
 
+## Review demo videos
+
+As coordinator, look for demos in the PR description, comments, review replies and linked issue. Include attachments, embeds and links such as Loom. On re-review, check for new or replacement recordings.
+
+Watch each distinct, relevant demo end to end with a video tool or player. Inspect the screen as the user moves through the task. A transcript alone cannot establish what users see. If playback fails or you can inspect only part of a clip, record the gap and continue the code review.
+
+Follow the task without relying on the presenter's explanation. Can users find the next action, tell whether it worked and recover from mistakes? Look for unclear labels, unnecessary steps and missing feedback. Review the product and leave out presentation advice.
+
+For each UX finding, link to the demo or its source comment, give the timestamp and describe the visible behaviour. Explain the impact and suggest a specific improvement. Put feedback about the whole flow in the overall review. Keep preferences optional. Apply the usual blocker criteria to verified defects.
+
 ## Choose the reviewers
 
 For every PR, identify changes to who can access which data or actions, where untrusted input enters and which checks protect those boundaries. Check secrets and logs, dependency and CI permissions, external integrations and AI tool access where relevant. Record the scope and any gaps.
@@ -44,11 +54,12 @@ Check each claim against the pinned code, including callers, guards and tests. C
 
 - **Reproduced** means you observed the failure. Name the check and result.
 - **Confirmed by inspection** means you traced the relevant path through the code. Identify the condition and consequence.
+- **Observed in demo** means the recording shows the behaviour. Check it against the pinned head before treating it as a current defect. Drop superseded findings. If the current behaviour is unclear, ask a question or record a gap.
 - **Unverified** means evidence is missing. Keep speculation private. Raise material uncertainty as a verification gap or a specific question, never as a confirmed defect.
 
 Resolve disagreements from evidence. Keep a proven finding even if only one reviewer saw it. Combine duplicate causes into one proposed comment while retaining each review axis and attribution in the private report. Drop disproven claims and record why. Keep sensitive security details private and flag them for a confidential review channel. Exclude them from public drafts and bulk approval.
 
-Present a private report per PR with the reviewed SHA, checks, reviewer coverage, separate Standards, Spec and Security results, and rejected findings. Give each proposed action a stable ID across the stack. Show severity, evidence, destination and exact draft text. Keep model attribution out of public comments.
+Present a private report per PR with the reviewed SHA, checks, reviewer coverage, separate Standards, Spec and Security results, and rejected findings. For demos, include a UX section with the clips and flows you reviewed, even if you found no issues. Give each proposed action a stable ID across the stack. Show severity, evidence, destination and exact draft text. Keep model attribution out of public comments.
 
 ## Write the feedback
 
@@ -58,7 +69,7 @@ Keep simple comments to one or two sentences. Use bullets for distinct issues or
 
 For a complex interaction, include a small Mermaid diagram only if it makes the failure easier to see. For example, use a sequence diagram to show how a late response overwrites a newer result. State the problem in one sentence above the diagram so the comment still makes sense without rendering.
 
-Read the [example reviews and inline comments](references/examples.md) when drafting feedback. Choose one primary category per finding from Correctness, Security, Reliability, Data integrity, Performance, Observability, Maintainability, Accessibility, Testing and Scope. Add a second only when it helps explain the impact.
+Read the [example reviews and inline comments](references/examples.md) when drafting feedback. Choose one primary category per finding from Correctness, Security, Reliability, Data integrity, Performance, Observability, Maintainability, UX, Accessibility, Testing and Scope. Add a second only when it helps explain the impact.
 
 ### Overall review
 
